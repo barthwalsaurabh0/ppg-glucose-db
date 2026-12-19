@@ -5,8 +5,15 @@ Measurement Using Photoplethysmography (PPG): A Systematic Review*:
 
 - **Table 5** – public dataset characteristics and glycemic distributions
 - **Table 6** – naive constant (median) predictor under leave-one-subject-out (LOSO) cross-validation
+- **Discussion** – random forest on MIMIC-III using only the last glucose value and the elapsed time
 
-Five datasets are covered: BIG IDEAs Lab, PhysioCGM, VitalDB, MIMIC-III and the Mendeley PPG–glucose dataset.
+Five datasets are covered:
+
+- [BIG IDEAs Lab](https://physionet.org/content/big-ideas-glycemic-wearable/)
+- [PhysioCGM](https://doi.org/10.6084/m9.figshare.28136294)
+- [VitalDB](https://physionet.org/content/vitaldb/)
+- MIMIC-III: [clinical database](https://physionet.org/content/mimiciii/) and [matched waveform subset](https://physionet.org/content/mimic3wdb-matched/)
+- [Mendeley PPG–glucose dataset](https://data.mendeley.com/datasets/37pm7jk7jn)
 
 ## Method
 
@@ -47,6 +54,9 @@ python extract_usable_samples.py --dataset all    # or bigideas | physiocgm | me
 # Tables 5 and 6 -> results/metrics_glycemic_summary.csv, results/metrics_constant_prediction_summary.csv
 python compute_summary.py
 python compute_summary.py --predictor mean        # mean instead of median predictor
+
+# Random forest on last glucose + elapsed time (MIMIC-III)
+python mimic3_last_glucose_rf.py
 ```
 
 ## Files
@@ -60,6 +70,7 @@ python compute_summary.py --predictor mean        # mean instead of median predi
 | `prepare_*.py` | One-time conversion of VitalDB and MIMIC-III source files |
 | `extract_usable_samples.py` | Writes the usable glucose samples and total counts |
 | `compute_summary.py` | Writes the summary tables |
+| `mimic3_last_glucose_rf.py` | Random forest on last glucose and elapsed time (MIMIC-III) |
 
 ## Output columns
 

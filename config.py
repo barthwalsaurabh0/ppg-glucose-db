@@ -6,7 +6,7 @@ DATA_ROOT = Path("/mnt/project2/DST-SERB/AIIMS-data/Dataset_open")
 # BIG IDEAs Lab Glycemic Variability and Wearable Device Data (PhysioNet)
 BIGIDEAS_DIR = DATA_ROOT / "physionet_BIGL"
 
-# PhysioCGM (PhysioNet), folders named <subject>_raw
+# PhysioCGM (figshare), folders named <subject>_raw
 PHYSIOCGM_DIR = DATA_ROOT / "physio_cgm_raw"
 
 # VitalDB
